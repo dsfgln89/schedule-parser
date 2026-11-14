@@ -14,12 +14,15 @@ BASE_START_DATE = date(2026, 10, 26)
 # Текущая дата по московскому времени
 today = datetime.now(ZoneInfo("Europe/Moscow")).date()
 
-# Определяем номер двухнедельного периода
 days_from_base = (today - BASE_START_DATE).days
 period_number = days_from_base // 14
 
-# Начало текущего двухнедельного периода
-START_DATE = BASE_START_DATE + timedelta(days=period_number * 14)
+if days_from_base % 14 >= 12:
+    period_number += 1
+
+START_DATE = BASE_START_DATE + timedelta(
+    days=period_number * 14
+)
 
 
 def clean_text(text):
